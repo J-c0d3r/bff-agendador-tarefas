@@ -1,6 +1,7 @@
 package com.jcoder.bffagendadortarefas.business;
 
 import com.jcoder.bffagendadortarefas.business.dto.out.TarefasDTOResponse;
+import com.jcoder.bffagendadortarefas.infrastructure.client.EmailClient;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -8,10 +9,10 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class EmailService {
 
-    private final EmailService emailService;
+    private final EmailClient emailClient;
 
     public void sendEmail(TarefasDTOResponse dto) {
-        emailService.sendEmail(dto);
+        emailClient.sendEmail(dto);
     }
 
 }
